@@ -149,3 +149,5 @@ Returns the total size for a specified number of order book levels at the end of
 
 **OB_SIZE** OneTick event processor
 
+``otp.agg.ob_size``
+

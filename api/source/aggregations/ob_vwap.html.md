@@ -147,3 +147,5 @@ Returns the size-weighted price computed over a specified number of order book l
 
 **OB_VWAP** OneTick event processor
 
+``otp.agg.ob_vwap``
+

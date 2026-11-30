@@ -210,3 +210,4 @@ Return minimum value of input `column`.
 
 ##### SEE ALSO
 **LOW** OneTick event processor
+

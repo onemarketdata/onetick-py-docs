@@ -179,3 +179,4 @@ Implement median aggregation.
 
 ##### SEE ALSO
 **MEDIAN** OneTick event processor
+

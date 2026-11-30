@@ -152,3 +152,4 @@ Returns number of ticks.
 
 ##### SEE ALSO
 **NUM_TICKS** OneTick event processor
+

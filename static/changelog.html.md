@@ -10,6 +10,39 @@
 
 ### Removed
 
+## [1.223.0] - 2026-11-30
+
+### Added
+
+- Added manual Claude code review
+- Added `otp.AccessInfo`, `otp.DbShowConfig`, `otp.DbShowLoadedTimeRanges`, `otp.DbShowTickTypes`,
+  `otp.ShowArchiveStats`, `otp.ShowDbList` and `otp.ShowDerivedDbList`
+- Support all `otp.agg` aggregations as `otp.Source` methods
+- Added `CLAUDE.md`
+
+### Changed
+
+### Fixed
+
+### Removed
+
+## [1.222.0] - 2026-11-23
+
+### Added
+
+- Add missing miscellaneous functions
+- Added documentation and examples for `_ALL_SYMBOLS_` and `_ALL_DATA_`
+- Add `otp.OneTickLib.enable_crash_stacks` to get the Python traceback and the OneTick C++ stack when the process
+  crashes inside OneTick
+
+### Changed
+
+### Fixed
+
+- Fixed `otp.merge` with string symbols in WebAPI mode
+
+### Removed
+
 ## [1.221.0] - 2026-11-16
 
 ### Added

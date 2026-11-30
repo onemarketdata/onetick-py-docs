@@ -188,3 +188,6 @@ Basic example as aggregation:
 
 ##### SEE ALSO
 **RETURN** OneTick event processor
+
+``otp.agg.return_ep``
+

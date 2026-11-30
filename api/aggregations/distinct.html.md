@@ -112,3 +112,4 @@ Outputs all distinct values for a specified set of key fields.
 
 ##### SEE ALSO
 **DISTINCT** OneTick event processor
+

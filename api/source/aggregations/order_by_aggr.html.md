@@ -178,3 +178,6 @@ otherwise original timestamps will be kept and the sorting will be done by them)
 
 ##### SEE ALSO
 **ORDER_BY_AGGR** OneTick event processor
+
+``otp.agg.order_by_aggr``
+

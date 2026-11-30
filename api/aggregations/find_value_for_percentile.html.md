@@ -137,8 +137,8 @@ For more details, see `Percentile rank`.
 Find interpolated value of 50% percentile rank:
 
 ```python
-t = otp.Ticks({'A': [1, 2, 3, 4]})
-data = t.find_value_for_percentile('A', 50, 'interpolated_value')
+data = otp.Ticks({'A': [1, 2, 3, 4]})
+data = data.find_value_for_percentile('A', 50, 'interpolated_value')
 df = otp.run(data)
 print(df)
 ```
@@ -151,7 +151,8 @@ print(df)
 Find first value greater or equal to 50% percentile rank:
 
 ```python
-data = t.find_value_for_percentile('A', 50, 'first_value_with_ge_percentile')
+data = otp.Ticks({'A': [1, 2, 3, 4]})
+data = data.find_value_for_percentile('A', 50, 'first_value_with_ge_percentile')
 df = otp.run(data)
 print(df)
 ```
@@ -164,7 +165,8 @@ print(df)
 Use ``agg()`` method to apply several aggregations at the same time:
 
 ```python
-data = t.agg({
+data = otp.Ticks({'A': [1, 2, 3, 4]})
+data = data.agg({
     'X': otp.agg.find_value_for_percentile('A', 50, 'interpolated_value'),
     'COUNT': otp.agg.count(),
 })
@@ -179,3 +181,4 @@ print(df)
 
 ##### SEE ALSO
 **FIND_VALUE_FOR_PERCENTILE** OneTick event processor
+

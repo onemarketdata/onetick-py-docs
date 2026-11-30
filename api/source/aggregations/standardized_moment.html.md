@@ -168,3 +168,6 @@ print(df)
 
 ##### SEE ALSO
 **STANDARDIZED_MOMENT** OneTick event processor
+
+``otp.agg.standardized_moment``
+

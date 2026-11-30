@@ -204,3 +204,4 @@ Using generic aggregation inside ``onetick.py.Source.agg()`` method:
 
 ##### SEE ALSO
 **GENERIC_AGGREGATION** OneTick event processor
+

@@ -169,3 +169,6 @@ Get last tick each day and set tick value for empty buckets:
 
 ##### SEE ALSO
 **LAST_TICK** OneTick event processor
+
+``otp.agg.last``
+

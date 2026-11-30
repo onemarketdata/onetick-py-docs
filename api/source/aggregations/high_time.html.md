@@ -2,12 +2,8 @@
 
 #### ``Source.high_time(column, running=False, all_fields=False, bucket_interval=0, bucket_time='end', bucket_units=None, bucket_end_condition=None, end_condition_per_group=False, boundary_tick_bucket='new', group_by=None, groups_to_display='all', selection='first', time_series_type='event_ts', output_field_name=None, *args, **kwargs)``
 
-Returns timestamp of tick with the highest value of input field
+Returns timestamp of tick with highest value of input field.
 
-> #### Deprecated
-> Deprecated since version 1.14.5.
-
-> Use ``high_time()`` instead
 * **Parameters:**
   * **column** (*str* *or* *Column* *or* *Operation*) – String with the name of the column to be aggregated or ``Column`` object.
     ``Operation`` object can also be used – in this case
@@ -164,8 +160,18 @@ Returns timestamp of tick with the highest value of input field
 * **Return type:**
   `Source`
 
+##### Examples
+
+```
+>>> data = otp.Ticks(X=[1, 2, 4, 3], offset=[0, 1000, 1500, 3000])
+>>> data = data.high_time(['X'])
+>>> otp.run(data)
+        Time                   VALUE
+0 2003-12-04 2003-12-01 00:00:01.500
+```
+
 ##### SEE ALSO
 **HIGH_TIME** OneTick event processor
 
-##### SEE ALSO
-``high_time()``
+``otp.agg.high_time``
+

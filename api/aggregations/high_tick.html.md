@@ -149,3 +149,4 @@ Select `n` ticks with the highest values in the `column` field.
 
 ##### SEE ALSO
 **HIGH_TICK** OneTick event processor
+

@@ -149,3 +149,4 @@ Select `n` ticks with the lowest values in the `column` field.
 
 ##### SEE ALSO
 **LOW_TICK** OneTick event processor
+

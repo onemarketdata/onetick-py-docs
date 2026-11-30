@@ -120,3 +120,6 @@
 
 ##### SEE ALSO
 **PARTITION_EVENLY_INTO_GROUPS** OneTick event processor
+
+``otp.agg.partition_evenly_into_groups``
+

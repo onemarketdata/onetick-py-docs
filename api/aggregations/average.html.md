@@ -156,3 +156,4 @@ Implement average aggregation.
 
 ##### SEE ALSO
 **AVERAGE** OneTick event processor
+

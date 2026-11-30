@@ -187,3 +187,4 @@ You can switch to `lambda` as `decay_value_type`
 
 ##### SEE ALSO
 **EXP_TW_AVERAGE** OneTick event processor
+

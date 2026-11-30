@@ -216,3 +216,6 @@ You can switch to `half_life_index` as `decay_value_type`
 
 ##### SEE ALSO
 **EXP_W_AVERAGE** OneTick event processor
+
+``otp.agg.exp_w_average``
+

@@ -164,3 +164,5 @@ VWAP, best and worst price, total size, and number of levels, for one or both si
 
 **OB_SUMMARY** OneTick event processor
 
+``otp.agg.ob_summary``
+

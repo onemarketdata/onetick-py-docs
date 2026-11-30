@@ -154,3 +154,4 @@ Returns volume weighted average price.
 
 ##### SEE ALSO
 **VWAP** OneTick event processor
+

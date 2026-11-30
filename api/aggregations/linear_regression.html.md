@@ -152,3 +152,4 @@ where `SLOPE` and `INTERCEPT` are the calculated output parameters.
 
 ##### SEE ALSO
 **LINEAR_REGRESSION** OneTick event processor
+

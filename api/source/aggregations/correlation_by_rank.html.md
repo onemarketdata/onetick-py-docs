@@ -169,3 +169,6 @@ Parameter `input_is_ranks` can be used if inputs are rankings:
 
 ##### SEE ALSO
 **CORRELATION_BY_RANK** OneTick event processor
+
+``otp.agg.correlation_by_rank``
+

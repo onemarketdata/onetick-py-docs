@@ -217,3 +217,4 @@ Return first value of input field.
 
 ##### SEE ALSO
 **FIRST** OneTick event processor
+

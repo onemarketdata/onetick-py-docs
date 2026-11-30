@@ -150,3 +150,5 @@ with multiple field groups corresponding to book levels.
 
 **OB_SNAPSHOT_FLAT** OneTick event processor
 
+``otp.agg.ob_snapshot_flat``
+

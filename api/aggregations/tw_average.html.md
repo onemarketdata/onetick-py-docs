@@ -179,3 +179,4 @@ Returns time weighted average of input field.
 
 ##### SEE ALSO
 **TW_AVERAGE** OneTick event processor
+

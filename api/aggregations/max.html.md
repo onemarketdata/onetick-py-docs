@@ -210,3 +210,4 @@ Return maximum value of input `column`
 
 ##### SEE ALSO
 **HIGH** OneTick event processor
+

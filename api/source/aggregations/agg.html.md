@@ -196,8 +196,8 @@ ticks for 4 input ticks):
 
 ```
 >>> data = otp.Ticks(X=[1, 2, 3, 4], offset=[0, 1000, 1500, 3600])
->>> data = data.agg(dict(X_MEAN=otp.agg.average('X'),
-...                      X_STD=otp.agg.stddev('X')),
+>>> data = data.agg({'X_MEAN': otp.agg.average('X'),
+...                  'X_STD': otp.agg.stddev('X')},
 ...                 running=True, bucket_interval=2)
 >>> otp.run(data)
                      Time  X_MEAN     X_STD
@@ -264,7 +264,8 @@ for each output column of this aggregation.
 
 ```
 >>> data = otp.Ticks(X=[1, 2, 3, 4], Y=[10, 20, 30, 40])
->>> data = data.agg({'X_SUM': otp.agg.sum('X'), 'X_FIRST': otp.agg.first_tick()})
+>>> data = data.agg({'X_SUM': otp.agg.sum('X'),
+...                  'X_FIRST': otp.agg.first_tick()})
 >>> otp.run(data)
         Time  X_FIRST.X  X_FIRST.Y  X_SUM
 0 2003-12-04          1         10     10
@@ -275,7 +276,8 @@ These aggregations can be split in buckets too:
 ```
 >>> data = otp.Ticks(X=[1, 2, 3, 4], Y=[10, 20, 30, 40])
 >>> data = data.agg(
-...     {'X_SUM': otp.agg.sum('X'), 'X_FIRST': otp.agg.first_tick()},
+...     {'X_SUM': otp.agg.sum('X'),
+...      'X_FIRST': otp.agg.first_tick()},
 ...     bucket_interval=2, bucket_units='ticks',
 ... )
 >>> otp.run(data)
@@ -289,8 +291,8 @@ causing an arrival event are copied over to the output tick and the aggregation 
 
 ```
 >>> data = otp.Ticks(X=[1, 2, 3, 4], offset=[0, 1000, 1500, 3600])
->>> data = data.agg(dict(X_MEAN=otp.agg.average('X'),
-...                      X_STD=otp.agg.stddev('X')),
+>>> data = data.agg({'X_MEAN': otp.agg.average('X'),
+...                  'X_STD': otp.agg.stddev('X')},
 ...                 all_fields=True, running=True)
 >>> otp.run(data)
                      Time  X  X_MEAN     X_STD
@@ -304,8 +306,8 @@ causing an arrival event are copied over to the output tick and the aggregation 
 
 ```
 >>> ticks = otp.Ticks(X=[3, 4, 1, 2])
->>> data = ticks.agg(dict(X_MEAN=otp.agg.average('X'),
-...                       X_STD=otp.agg.stddev('X')),
+>>> data = ticks.agg({'X_MEAN': otp.agg.average('X'),
+...                   'X_STD': otp.agg.stddev('X')},
 ...                  all_fields=True)
 >>> otp.run(data)
         Time  X  X_MEAN     X_STD
@@ -315,8 +317,8 @@ causing an arrival event are copied over to the output tick and the aggregation 
 There are different politics for `all_fields` parameter:
 
 ```
->>> data = ticks.agg(dict(X_MEAN=otp.agg.average('X'),
-...                       X_STD=otp.agg.stddev('X')),
+>>> data = ticks.agg({'X_MEAN': otp.agg.average('X'),
+...                   'X_STD': otp.agg.stddev('X')},
 ...                  all_fields='last')
 >>> otp.run(data)
         Time  X  X_MEAN     X_STD
@@ -326,8 +328,8 @@ There are different politics for `all_fields` parameter:
 For low/high policies the field selected as input is set this way:
 
 ```
->>> data = ticks.agg(dict(X_MEAN=otp.agg.average('X'),
-...                       X_STD=otp.agg.stddev('X')),
+>>> data = ticks.agg({'X_MEAN': otp.agg.average('X'),
+...                   'X_STD': otp.agg.stddev('X')},
 ...                  all_fields=otp.agg.low_tick(data['X']))
 >>> otp.run(data)
         Time  X  X_MEAN     X_STD
@@ -339,8 +341,8 @@ Example of using ‘flexible’ buckets. Here every bucket consists of consecuti
 ```
 >>> trades = otp.Ticks(PRICE=[194.65, 194.65, 194.65, 194.75, 194.75, 194.51, 194.70, 194.71, 194.75, 194.71])
 >>> trades = trades.agg({'COUNT': otp.agg.count(),
-...                     'FIRST_TIME': otp.agg.first_time(),
-...                     'LAST_TIME': otp.agg.last_time()},
+...                      'FIRST_TIME': otp.agg.first_time(),
+...                      'LAST_TIME': otp.agg.last_time()},
 ...                     bucket_units='flexible',
 ...                     bucket_end_condition=trades['PRICE'] < trades['PRICE'][-1])
 >>> otp.run(trades)

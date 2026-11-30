@@ -168,7 +168,7 @@ By default only the positive spreads are used and the result is calculated in ba
 Using in ``agg()`` method with other aggregations.
 
 Using all spreads and calculating results in absolute monetary units, basically
-getting the same result as with `tw_average()`
+getting the same result as with ``tw_average()``
 
 ```
 >>> data = otp.DataSource('US_COMP_SAMPLE', tick_type='QTE', symbols='AAPL')
@@ -191,5 +191,7 @@ getting the same result as with `tw_average()`
 ##### SEE ALSO
 **TW_SPREAD** OneTick event processor
 
-`tw_average()`
+``tw_average()``
+
+``otp.agg.tw_spread``
 

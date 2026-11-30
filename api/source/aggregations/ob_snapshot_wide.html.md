@@ -175,3 +175,5 @@ the price, the size, and the time of the last update for a specified number of o
 
 **OB_SNAPSHOT_WIDE** OneTick event processor
 
+``otp.agg.ob_snapshot_wide``
+

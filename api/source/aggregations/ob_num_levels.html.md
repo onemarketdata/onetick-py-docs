@@ -76,3 +76,5 @@ This EP supports only seconds as `bucket_interval`.
 
 **OB_NUM_LEVELS** OneTick event processor
 
+``otp.agg.ob_num_levels``
+

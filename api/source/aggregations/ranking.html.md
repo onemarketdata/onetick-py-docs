@@ -113,9 +113,9 @@ Does not change the order of the ticks.
 ##### Examples
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 3]})
->>> t = t.ranking('A')
->>> otp.run(t)
+>>> data = otp.Ticks({'A': [1, 2, 3]})
+>>> data = data.ranking('A')
+>>> otp.run(data)
                      Time  A  RANKING
 0 2003-12-01 00:00:00.000  1        3
 1 2003-12-01 00:00:00.001  2        2
@@ -123,9 +123,9 @@ Does not change the order of the ticks.
 ```
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 3]})
->>> t = t.ranking({'A': 'asc'})
->>> otp.run(t)
+>>> data = otp.Ticks({'A': [1, 2, 3]})
+>>> data = data.ranking({'A': 'asc'})
+>>> otp.run(data)
                      Time  A  RANKING
 0 2003-12-01 00:00:00.000  1        1
 1 2003-12-01 00:00:00.001  2        2
@@ -133,8 +133,8 @@ Does not change the order of the ticks.
 ```
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 2, 3, 2, 1]})
->>> otp.run(t.ranking({'A': 'asc'}, show_rank_as='percent_lt_values', include_tick=True))
+>>> data = otp.Ticks({'A': [1, 2, 2, 3, 2, 1]})
+>>> otp.run(data.ranking({'A': 'asc'}, show_rank_as='percent_lt_values', include_tick=True))
                      Time  A    RANKING
 0 2003-12-01 00:00:00.000  1  66.666667
 1 2003-12-01 00:00:00.001  2  16.666667
@@ -145,7 +145,7 @@ Does not change the order of the ticks.
 ```
 
 ```
->>> otp.run(t.ranking({'A': 'asc'}, show_rank_as='percent_lt_values', include_tick=False))
+>>> otp.run(data.ranking({'A': 'asc'}, show_rank_as='percent_lt_values', include_tick=False))
                      Time  A  RANKING
 0 2003-12-01 00:00:00.000  1     80.0
 1 2003-12-01 00:00:00.001  2     20.0
@@ -157,3 +157,6 @@ Does not change the order of the ticks.
 
 ##### SEE ALSO
 **RANKING** OneTick event processor
+
+``otp.agg.ranking``
+

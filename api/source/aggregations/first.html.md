@@ -160,3 +160,6 @@ Get first tick each day and set tick value for empty buckets:
 
 ##### SEE ALSO
 **FIRST_TICK** OneTick event processor
+
+``otp.agg.first``
+

@@ -165,3 +165,4 @@ Implement variance aggregation.
 
 ##### SEE ALSO
 **VARIANCE** OneTick event processor
+

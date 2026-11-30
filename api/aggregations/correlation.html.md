@@ -171,3 +171,4 @@ Returns Pearson correlation coefficient value between two numeric fields.
 
 ##### SEE ALSO
 **CORRELATION** OneTick event processor
+

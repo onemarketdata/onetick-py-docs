@@ -206,3 +206,4 @@ In such case use **days** bucket unit instead:
 
 ##### SEE ALSO
 **SUM** OneTick event processor
+

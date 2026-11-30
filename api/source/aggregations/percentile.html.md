@@ -150,9 +150,9 @@ A new field **QUANTILE** with the quantile number is added.
 ##### Examples
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 3, 4]})
->>> t = t.percentile(['A'])
->>> otp.run(t)
+>>> data = otp.Ticks({'A': [1, 2, 3, 4]})
+>>> data = data.percentile(['A'])
+>>> otp.run(data)
         Time  A  QUANTILE
 0 2003-12-04  2         1
 ```
@@ -160,9 +160,9 @@ A new field **QUANTILE** with the quantile number is added.
 You can also pass column:
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 3, 4]})
->>> t = t.percentile([t['A']])
->>> otp.run(t)
+>>> data = otp.Ticks({'A': [1, 2, 3, 4]})
+>>> data = data.percentile([data['A']])
+>>> otp.run(data)
         Time  A  QUANTILE
 0 2003-12-04  2         1
 ```
@@ -170,9 +170,9 @@ You can also pass column:
 Change number of quantiles:
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 3, 4]})
->>> t = t.percentile(['A'], number_of_quantiles=3)
->>> otp.run(t)
+>>> data = otp.Ticks({'A': [1, 2, 3, 4]})
+>>> data = data.percentile(['A'], number_of_quantiles=3)
+>>> otp.run(data)
         Time  A  QUANTILE
 0 2003-12-04  3         1
 1 2003-12-04  2         2
@@ -181,9 +181,9 @@ Change number of quantiles:
 Or change default comparison order:
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 3, 4]})
->>> t = t.percentile([('A', 'asc')], number_of_quantiles=3)
->>> otp.run(t)
+>>> data = otp.Ticks({'A': [1, 2, 3, 4]})
+>>> data = data.percentile([('A', 'asc')], number_of_quantiles=3)
+>>> otp.run(data)
         Time  A  QUANTILE
 0 2003-12-04  2         1
 1 2003-12-04  3         2
@@ -192,12 +192,15 @@ Or change default comparison order:
 You can also change output column name via `output_field_names` parameter:
 
 ```
->>> t = otp.Ticks({'A': [1, 2, 3, 4]})
->>> t = t.percentile(['A'], output_field_names=['B'])
->>> otp.run(t)
+>>> data = otp.Ticks({'A': [1, 2, 3, 4]})
+>>> data = data.percentile(['A'], output_field_names=['B'])
+>>> otp.run(data)
         Time  B  QUANTILE
 0 2003-12-04  2         1
 ```
 
 ##### SEE ALSO
 **PERCENTILE** OneTick event processor
+
+``otp.agg.percentile``
+

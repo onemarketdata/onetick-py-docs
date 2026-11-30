@@ -157,3 +157,4 @@ Implement standard deviation aggregation.
 
 ##### SEE ALSO
 **STDDEV** OneTick event processor
+

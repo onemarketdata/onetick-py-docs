@@ -141,7 +141,7 @@ Select `n` ticks with the lowest values in the `column` field.
 
 ```
 >>> data = otp.Ticks(X=[1, 2, 3, 4], offset=[0, 1000, 1500, 3000])
->>> data = data.low(['X'],2)
+>>> data = data.low(['X'], 2)
 >>> otp.run(data)
                  Time  X
 0 2003-12-01 00:00:00  1
@@ -150,3 +150,6 @@ Select `n` ticks with the lowest values in the `column` field.
 
 ##### SEE ALSO
 **LOW_TICK** OneTick event processor
+
+`otp.agg.low`
+

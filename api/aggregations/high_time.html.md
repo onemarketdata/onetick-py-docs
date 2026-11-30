@@ -170,3 +170,4 @@ Returns timestamp of tick with highest value of input field.
 
 ##### SEE ALSO
 **HIGH_TIME** OneTick event processor
+

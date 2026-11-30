@@ -186,3 +186,4 @@ Basic example as aggregation:
 
 ##### SEE ALSO
 **RETURN** OneTick event processor
+

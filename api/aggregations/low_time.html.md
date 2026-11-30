@@ -170,3 +170,4 @@ Returns timestamp of tick with lowest value of input field.
 
 ##### SEE ALSO
 **LOW_TIME** OneTick event processor
+
