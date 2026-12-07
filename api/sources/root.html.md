@@ -6,12 +6,8 @@
 * `otp.CSV`
 * `otp.DataFile`
 * `otp.DataSource`
-* `otp.DbGetSymbolOffsets`
 * `otp.DbShowConfig`
-* `otp.DbShowCorrectionStatus`
-* `otp.DbShowDefaultTickTypes`
 * `otp.DbShowLoadedTimeRanges`
-* `otp.DbShowRealtimeStats`
 * `otp.DbShowTickTypes`
 * `otp.Empty`
 * `otp.LoadTicksFromDataFrame`

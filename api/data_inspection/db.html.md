@@ -118,43 +118,12 @@ Shows the specified configuration for a database.
  'ARCHIVE_DURATION': 0,
  'LOCATION': '...',
  'DAY_BOUNDARY_TZ': 'EST5EDT',
- 'DAY_BOUNDARY_OFFSET': -12600,
+ 'DAY_BOUNDARY_OFFSET': 0,
  'ALTERNATIVE_LOCATIONS': '...'}
 ```
 
 ##### SEE ALSO
 **DB/SHOW_CONFIG** OneTick event processor
-
-#### ``show_realtime_stats(query_properties=None, **run_kwargs)``
-
-Shows real-time database statistics.
-
-The dictionary with the following fields is returned:
-
-* **REALTIME_DB_PRESENT_FLAG** - 1 if there is data in the real-time (in-memory) part of the database,
-  0 otherwise.
-* **LATEST_TICK_TV_SEC** - the timestamp of the latest tick in the real-time part of the database,
-  as the number of seconds since the epoch (UTC).
-* **LATEST_TICK_TV_USEC** - the fractional part of the timestamp of the latest tick, in microseconds.
-
-* **Parameters:**
-  * **query_properties** (*dict* *,* *optional*) – Query properties passed to ``otp.run``,
-    see OneTick server documentation for available options.
-  * **run_kwargs** – Parameters passed directly to ``otp.run``.
-    Only `username`, `alternative_username` and `password` are supported.
-* **Return type:**
-  `dict`
-
-##### Examples
-
-```
->>> db = otp.databases()['US_COMP_SAMPLE']
->>> db.show_realtime_stats()
-{'REALTIME_DB_PRESENT_FLAG': 0, 'LATEST_TICK_TV_SEC': 0, 'LATEST_TICK_TV_USEC': 0}
-```
-
-##### SEE ALSO
-**DB/SHOW_REALTIME_STATS** OneTick event processor
 
 #### ``property min_acl_start_date *: `date` | `None`*``
 
@@ -292,59 +261,6 @@ Gets the schema of the database.
  'TTE': string[1]}
 ```
 
-#### ``default_schema(tick_type=None, query_properties=None, **run_kwargs)``
-
-Returns default schemas for the specified (or all) tick types of the database.
-
-These schemas are created and modified using **DB/MODIFY_DEFAULT_TICK_TYPES** event processor.
-They are recorded in the directory pointed to by the `DEFAULT_SCHEMA_DIR` locator parameter
-for this database.
-These schemas are used in the queries that have *Apply default db schema* query property enabled.
-In those queries, the default schema configured for a tick type of a database
-overrides tick descriptors of ticks extracted from that tick type of that database.
-
-* **Parameters:**
-  * **tick_type** (*str* *,* *optional*) – If specified, only the default schema of this tick type will be returned.
-    By default schemas of all tick types are returned.
-  * **query_properties** (*dict* *,* *optional*) – Query properties passed to ``otp.run``,
-    see OneTick server documentation for available options.
-  * **run_kwargs** – Parameters passed directly to ``otp.run``.
-    Only `username`, `alternative_username` and `password` are supported.
-* **Returns:**
-  If `tick_type` is specified, the default schema of this tick type:
-  dict where keys are field names and values are `onetick.py`
-  `types`, the same as in ``schema()`` method.
-  Empty dict is returned if there is no default schema for this tick type.
-
-  Otherwise, dict where keys are tick type names and values are schemas of these tick types.
-* **Return type:**
-  `dict`
-
-#### NOTE
-The database must have `DEFAULT_SCHEMA_DIR` locator parameter configured,
-otherwise an exception is raised.
-
-##### Examples
-
-Get default schemas of all tick types of the database:
-
-```
->>> db = otp.databases()['SOME_DB']
->>> db.default_schema()
-{'TT1': {'PRICE': <class 'float'>, 'SIZE': <class 'onetick.py.types._int'>},
- 'TT2': {'QTY': <class 'int'>}}
-```
-
-Get default schema of the specific tick type:
-
-```
->>> db.default_schema(tick_type='TT2')
-{'QTY': <class 'int'>}
-```
-
-##### SEE ALSO
-**DB/SHOW_DEFAULT_TICK_TYPES** OneTick event processor
-
 #### ``symbols(date=None, timezone=None, tick_type=None, pattern='.*', query_properties=None, include_memdb=True, **run_kwargs)``
 
 Finds a list of available symbols in the database
@@ -424,9 +340,9 @@ Show stats for a particular date for a database *US_COMP_SAMPLE*:
 ```
 >>> db = otp.databases()['US_COMP_SAMPLE']
 >>> db.show_archive_stats(date=otp.dt(2024, 2, 1))
-                 Time      DATE  COMPRESSION_TYPE ... LOWEST_LOADED_DATETIME HIGHEST_LOADED_DATETIME ...
-0 2024-02-01 00:00:00  20240131  NATIVE_PLUS_GZIP ...    2024-01-31 05:00:00     2024-02-01 01:15:00 ...
-1 2024-02-01 01:30:00  20240201  NATIVE_PLUS_GZIP ...    2024-02-01 05:00:00     2024-02-02 01:15:00 ...
+                 Time      DATE  COMPRESSION_TYPE TIME_RANGE_VALIDITY LOWEST_LOADED_DATETIME  ...                           TOTAL_TICKS  TOTAL_SYMBOLS   TOTAL_SIZE  ARCHIVE_MODIFICATION_TIME  NATIVE_COMPR_HEADERS_SIZE
+0 2024-02-01 00:00:00  20240131  NATIVE_PLUS_GZIP               VALID    2024-01-31 05:00:00  ...                             777458840           3371  10091704128        2025-11-05 06:09:55                         -1
+1 2024-02-01 05:00:00  20240201  NATIVE_PLUS_GZIP               VALID    2024-02-01 05:00:00  ...                             826170303           3308  10603315515        2025-11-05 06:08:18                         -1
 ```
 
 ##### SEE ALSO
