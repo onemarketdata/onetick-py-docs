@@ -94,10 +94,10 @@ Show loaded time ranges of the database:
 >>> data = otp.DbShowLoadedTimeRanges(db='US_COMP_SAMPLE')
 >>> data = data[['START_DATE', 'END_DATE', 'START_TIMESTAMP', 'END_TIMESTAMP', 'NUM_LOADED_PARTITIONS']]
 >>> otp.run(data, start=otp.dt(2024, 2, 1), end=otp.dt(2024, 2, 8))
-        Time  START_DATE  END_DATE START_TIMESTAMP END_TIMESTAMP  NUM_LOADED_PARTITIONS
-0 2024-02-01    20240201  20240202      2024-02-01    2024-02-03                      1
-1 2024-02-01    20240203  20240204      2024-02-03    2024-02-05                      0
-2 2024-02-01    20240205  20240207      2024-02-05    2024-02-08                      1
+        Time  START_DATE  END_DATE     START_TIMESTAMP       END_TIMESTAMP  NUM_LOADED_PARTITIONS
+0 2024-02-01    20240201  20240202 2024-02-01 00:00:00 2024-02-02 20:30:00                      1
+1 2024-02-01    20240203  20240204 2024-02-02 20:30:00 2024-02-04 20:30:00                      0
+2 2024-02-01    20240205  20240207 2024-02-04 20:30:00 2024-02-07 20:30:00                      1
 ```
 
 The databases can also be set with the symbols in ``otp.run``,

@@ -5,12 +5,25 @@
 Executes a query and returns its result.
 
 * **Parameters:**
-  * **query** (``onetick.py.Source``, otq.Ep, otq.GraphQuery, otq.ChainQuery, str, otq.Chainlet,            Callable, otq.SqlQuery, ``onetick.py.SqlQuery``) – 
+  * **query** (``onetick.py.Source``, dict, ``onetick.py.MultiOutputSource``,            otq.Ep, otq.GraphQuery, otq.ChainQuery, str, otq.Chainlet,            Callable, otq.SqlQuery, ``onetick.py.SqlQuery``) – 
 
     Query to execute can be source, path of the query on a disk or onetick.query graph or event processor.
     For running OTQ files, it represents the path (including filename) to the OTQ file to run a single query within
     the file. If more than one query is present, then the query to be run must be specified
     (that is, `'path_to_file/otq_file.otq::query_to_run'`).
+
+    `query` can also be a dictionary with output names as keys and connected
+    ``Source`` objects as values,
+    or a ``MultiOutputSource`` object.
+    In this case all sources are executed as a single query with several outputs,
+    and the results are returned as a dictionary keyed by output name.
+
+    #### NOTE
+    All sources in the dictionary must be connected, i.e. share a common part of the query
+    (e.g. be created with ``copy()`` from the same source or joined together).
+    Independent sources, such as two separately created ``DataSource`` objects,
+    can’t be passed in one dictionary and should be run separately.
+    See ``MultiOutputSource`` for more details.
 
     `query` can also be a function that has a symbol object as the first parameter.
     This object can be used to get symbol name and symbol parameters.
@@ -115,9 +128,11 @@ Executes a query and returns its result.
   * **svg_path** (*str* *,* *optional*) – Path to render graph in case `otq.API_CONFIG['RENDER_GRAPH_ON_ERROR']` is set.
   * **use_connection_pool** (*bool*) – Default is False. If set to True, the connection pool is used.
     Not supported for WebAPI mode.
-  * **node_name** (*str* *,* *list* **[*str* *]* *,* *optional*) – Name of the output node to select result from. If query graph has several output nodes, you can specify the name
-    of the node to choose result from. If node_name was specified, query should be presented by path on the disk
-    and output_structure should be df
+  * **node_name** (*str* *,* *list* **[*str* *]* *,* *optional*) – Name(s) of the output node(s) to select results from.
+    Can be used when the query has several outputs, e.g. a dictionary of sources
+    or an OTQ file with several output nodes.
+    If only one output is selected, its result is returned directly without a dictionary.
+    Not applied when `output_structure` is `'map'`.
   * **require_dict** (*bool*) – If True, the result is always returned as a dictionary keyed by symbol name,
     even when only a single symbol is queried. Default is False.
   * **max_expected_ticks_per_symbol** (*int*) – Expected maximum number of ticks per symbol (used for performance optimizations).
@@ -177,9 +192,18 @@ Executes a query and returns its result.
     The type of compression used when sending the data between client and server.
     Available values are `none`, `gzip` and `zstd` (default).
 * **Returns:**
-  result of the query
+  **result** – Result of the query.
+
+  For the default `output_structure` it’s a `pandas.DataFrame` for a single symbol and a single output.
+
+  If there are several symbols (or `require_dict` is set), the result is a dictionary keyed by symbol name.
+
+  If there are several outputs, the result for each symbol is a dictionary keyed by output name,
+  so for several symbols and several outputs the result is `{symbol: {output: DataFrame}}`.
+
+  In `callback` mode nothing is returned.
 * **Return type:**
-  result, list, dict, `pandas.DataFrame`, None
+  list, dict, `pandas.DataFrame`, None
 
 ##### Examples
 
@@ -372,6 +396,72 @@ even when running a single symbol:
 >>> result = otp.run(data, require_dict=True)
 >>> type(result)
 <class 'dict'>
+```
+
+Passing a dictionary of related sources runs them as a single query with several named outputs,
+so reading data from the database, is executed only once:
+
+```
+>>> source = otp.DataSource('US_COMP_SAMPLE', tick_type='TRD', symbols='AAPL')[['PRICE', 'SIZE']]
+>>> preview_src = source.limit(3)
+>>> count_src = source.agg({'TOTAL': otp.agg.count()})
+>>> result = otp.run({'PREVIEW': preview_src, 'COUNT': count_src},
+...                  start=otp.dt(2024, 2, 1, 9, 30), end=otp.dt(2024, 2, 1, 16))
+>>> result['PREVIEW']
+                           Time   PRICE  SIZE
+0 2024-02-01 09:30:00.000961260  184.01   302
+1 2024-02-01 09:30:00.000961491  184.00   100
+2 2024-02-01 09:30:00.000961701  184.00     1
+>>> result['COUNT']
+                 Time   TOTAL
+0 2024-02-01 16:00:00  666716
+```
+
+When a dictionary of sources is run for multiple symbols,
+the result is a dictionary keyed by symbol name with dictionaries keyed by output name as values:
+
+```
+>>> source = otp.DataSource('US_COMP_SAMPLE', tick_type='TRD')[['PRICE', 'SIZE']]
+>>> result = otp.run({'FIRST': source.limit(1),
+...                   'COUNT': source.agg({'N': otp.agg.count()})},
+...                  symbols=['AAPL', 'MSFT'], date=otp.dt(2024, 2, 1))
+>>> result['AAPL']['COUNT']
+        Time       N
+0 2024-02-02  820981
+>>> result['MSFT']['FIRST']
+                           Time   PRICE  SIZE
+0 2024-02-01 04:00:00.016997102  400.15    42
+```
+
+Several outputs can be used to get hourly bars, daily summary and block trades in one pass over the data:
+
+```
+>>> trd = otp.DataSource('US_COMP_SAMPLE', tick_type='TRD', symbols='AAPL')[['PRICE', 'SIZE']]
+>>> bars = trd.agg({'VOLUME': otp.agg.sum('SIZE'), 'VWAP': otp.agg.vwap('PRICE', 'SIZE'),
+...                 'HIGH': otp.agg.max('PRICE'), 'LOW': otp.agg.min('PRICE')},
+...                bucket_interval=otp.Hour(1))
+>>> daily = trd.agg({'VOLUME': otp.agg.sum('SIZE'), 'VWAP': otp.agg.vwap('PRICE', 'SIZE'),
+...                  'TRADES': otp.agg.count()})
+>>> blocks = trd.where(trd['SIZE'] >= 50000)
+>>> result = otp.run({'BARS': bars, 'DAILY': daily, 'BLOCK_TRADES': blocks},
+...                  start=otp.dt(2024, 2, 1, 9, 30), end=otp.dt(2024, 2, 1, 16))
+>>> result['BARS']
+                 Time    VOLUME        VWAP      HIGH       LOW
+0 2024-02-01 10:30:00  11542944  185.065043  186.1800  183.8100
+1 2024-02-01 11:30:00   5815845  185.845022  192.4200  185.2900
+2 2024-02-01 12:30:00   4622778  185.868922  188.6050  185.2900
+3 2024-02-01 13:30:00   4421899  185.932481  192.6000  185.5700
+4 2024-02-01 14:30:00   4416241  185.798178  186.1667  184.3956
+5 2024-02-01 15:30:00   5946983  186.476266  190.9400  185.8800
+6 2024-02-01 16:00:00   6843665  186.674088  186.9500  185.2800
+>>> result['DAILY']
+                 Time    VOLUME        VWAP  TRADES
+0 2024-02-01 16:00:00  43610355  185.861416  666716
+>>> result['BLOCK_TRADES']
+                           Time     PRICE    SIZE
+0 2024-02-01 09:30:00.594706426  183.9000  651567
+1 2024-02-01 09:30:00.595220765  183.9000  651567
+2 2024-02-01 10:17:45.467532530  184.9092  120600
 ```
 
 Using a ``Source`` as `symbols` creates a first-stage query
